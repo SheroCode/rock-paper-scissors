@@ -8,15 +8,15 @@
   </head>
   <body>
     <p class="title">Rock Paper Scissors my</p>
-    <button  class="move-button rock-button ">
+    <button class="move-button rock-button">
       <img src="images/rock-emoji.png" alt="" class="move-icon" />
     </button>
 
-    <button  class="move-button paper-button">
+    <button class="move-button paper-button">
       <img src="images/paper-emoji.png" alt="" class="move-icon" />
     </button>
 
-    <button  class="move-button scissors-button ">
+    <button class="move-button scissors-button">
       <img src="images/scissors-emoji.png" alt="" class="move-icon" />
     </button>
 
@@ -24,20 +24,9 @@
     <p class="js-moves moves-element"></p>
     <p class="js-score score-element"></p>
 
-    <button
-      class="reset-element"
-      onclick="
-        score.wins = 0;
-        score.losses = 0;
-        score.ties = 0;
-        localStorage.removeItem('score');
-        document.querySelector('.js-score').innerHTML =
-          `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
-      ">
-      Reset Score
-    </button>
-    <button class="js-auto-play-button" onclick="autoplay()">Auto play</button>
-
+    <button class="reset-button">Reset Score</button>
+    <button class="js-auto-play-button">Auto play</button>
+    <p class="js-confirmation-message"></p>
     <script src="index.js"></script>
   </body>
 </html>

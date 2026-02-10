@@ -20,9 +20,13 @@ function getScore(score) {
 }
 
 let autoPlayButton = document.querySelector(".js-auto-play-button");
-console.log();
 let isAutoPlaying = false;
 let intervalId;
+
+autoPlayButton.addEventListener("click", () => {
+  autoplay();
+});
+
 function autoplay() {
   if (!isAutoPlaying) {
     autoPlayButton.innerHTML = `Stop Play`;
@@ -55,6 +59,12 @@ document.body.addEventListener("keydown", (event) => {
   }
   if (event.key == "s") {
     playGame("scissors");
+  }
+  if (event.key === "a") {
+    autoplay();
+  }
+  if (event.key === "Backspace") {
+    resetScore();
   }
 });
 
@@ -119,4 +129,27 @@ function pickComputerMove() {
   }
 
   return computerMove;
+}
+
+document.querySelector(".reset-button").addEventListener("click", () => {
+  document.querySelector(".js-confirmation-message").innerHTML =
+    `Are you sure you want to reset the score ?
+<button onclick="resetScore() ;hideConfirmationMessage();">Yes</button>
+<button onclick="hideConfirmationMessage()">No</button>`;
+});
+
+function resetScore() {
+  score.wins = 0;
+  score.losses = 0;
+  score.ties = 0;
+  localStorage.removeItem("score");
+  updateScoreElement();
+}
+function updateScoreElement() {
+  document.querySelector(".js-score").innerHTML =
+    `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
+}
+
+function hideConfirmationMessage() {
+  document.querySelector(".js-confirmation-message").innerHTML = "";
 }
